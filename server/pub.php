@@ -1,6 +1,6 @@
 <?php
 // wp eval-file pub.php <dir> [dry]  : validates posts/*.json, publishes passes, saves failures as drafts
-require_once '/opt/cb/cta.php'; require_once '/opt/cb/photo.php';
+require_once '/opt/cb/cta.php'; require_once '/opt/cb/photo.php'; require_once '/opt/cb/autolink.php';
 $dir = $args[0]; $dry = in_array('dry', $args);
 $now = new DateTime('now', new DateTimeZone('Asia/Seoul'));
 $ok_days = [$now->format('Y-m-d'), (clone $now)->modify('-1 day')->format('Y-m-d')];
@@ -15,6 +15,11 @@ $check = function ($p, $slug) use ($host) {
   if (mb_strlen($p['excerpt'] ?? '') < 40 || mb_strlen($p['excerpt'] ?? '') > 160) $e[] = '요약 길이';
   if (mb_strlen($txt) < 900) $e[] = '본문이 짧음 ' . mb_strlen($txt);
   if (substr_count($h, '<h2') < 2) $e[] = '소제목 부족';
+  $kw = trim($p['keyword'] ?? ''); $flat = fn($s) => mb_strtolower(preg_replace('/\s+/u', '', html_entity_decode(strip_tags($s))));
+  $has = function ($s) use ($kw, $flat) { foreach (preg_split('/\s+/u', $kw) as $w) if (mb_strpos($flat($s), mb_strtolower($w)) === false) return false; return true; };
+  preg_match_all('#<h2[^>]*>(.*?)</h2>#su', $h, $hm);
+  if ($kw === '') $e[] = '검색어 없음';
+  else foreach (['제목 앞부분' => mb_substr($t, 0, 26), '요약' => $p['excerpt'] ?? '', '첫 문단' => mb_substr($txt, 0, 250), '소제목' => implode(' ', $hm[1])] as $where => $s) if (!$has($s)) $e[] = "검색어가 $where 에 없음";
   if (preg_match('/<(script|iframe|style|form|img|object|embed)|\son\w+=|javascript:/i', $h)) $e[] = '허용 안 된 코드';
   if (preg_match('/binance|바이낸스 가입|추천\s?코드|[?&]ref=|레퍼럴/iu', $h . $t)) $e[] = '금지된 추천 문구';
   if (preg_match('/무조건 오|원금 보장|수익 보장|지금 사야|반드시 오/u', $h . $t)) $e[] = '투자 단정 문구';
@@ -80,7 +85,7 @@ foreach (glob("$dir/posts/*.json") as $file) {
   if (!is_array($p)) continue;
   $src = implode('', array_map(fn($s) => '<li><a href="' . esc_url($s['url'] ?? '') . '" target="_blank" rel="noopener nofollow">' . esc_html($s['name'] ?? '') . '</a></li>', $p['sources'] ?? []));
   $cta = cb_cta($p['title'] ?? '');
-  $html = wp_kses_post($p['html'] ?? '') . "\n<h2>출처</h2>\n<ul>$src</ul>\n"
+  $html = cb_autolink(wp_kses_post($p['html'] ?? ''), 0, 3) . "\n<h2>출처</h2>\n<ul>$src</ul>\n"
     . ($cta[0] ? "<h2>$cta[0]</h2>\n" : '') . $cta[1] . "\n"
     . '<p><small>이 글은 AI가 공개 자료를 모아 작성하고 자동 검사를 거쳐 게시했습니다. 투자 권유가 아니며, 투자 결정과 책임은 본인에게 있습니다.</small></p>';
   $cat = get_category_by_slug(($p['category'] ?? '') === 'cointip' ? 'cointip' : 'nowcoin');
