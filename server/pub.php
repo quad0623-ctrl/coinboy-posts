@@ -1,5 +1,6 @@
 <?php
 // wp eval-file pub.php <dir> [dry]  : validates posts/*.json, publishes passes, saves failures as drafts
+require_once '/opt/cb/cta.php';
 $dir = $args[0]; $dry = in_array('dry', $args);
 $now = new DateTime('now', new DateTimeZone('Asia/Seoul'));
 $ok_days = [$now->format('Y-m-d'), (clone $now)->modify('-1 day')->format('Y-m-d')];
@@ -78,8 +79,9 @@ foreach (glob("$dir/posts/*.json") as $file) {
   $done[$k] = $err ?: 'ok'; update_option('cb_done', array_slice($done, -200, null, true), false);
   if (!is_array($p)) continue;
   $src = implode('', array_map(fn($s) => '<li><a href="' . esc_url($s['url'] ?? '') . '" target="_blank" rel="noopener nofollow">' . esc_html($s['name'] ?? '') . '</a></li>', $p['sources'] ?? []));
+  $cta = cb_cta($p['title'] ?? '');
   $html = wp_kses_post($p['html'] ?? '') . "\n<h2>출처</h2>\n<ul>$src</ul>\n"
-    . '<p>매매가 처음이라면 돈을 넣기 전에 <a href="https://play.google.com/store/apps/details?id=kr.sianlab.jjabbit" target="_blank" rel="noopener">JBit 모의투자 앱</a>으로 연습해 보세요. JBit은 이 블로그 운영자가 만든 앱입니다.</p>' . "\n"
+    . ($cta[0] ? "<h2>$cta[0]</h2>\n" : '') . $cta[1] . "\n"
     . '<p><small>이 글은 AI가 공개 자료를 모아 작성하고 자동 검사를 거쳐 게시했습니다. 투자 권유가 아니며, 투자 결정과 책임은 본인에게 있습니다.</small></p>';
   $cat = get_category_by_slug(($p['category'] ?? '') === 'cointip' ? 'cointip' : 'nowcoin');
   $id = wp_insert_post(wp_slash(['post_title' => sanitize_text_field($p['title'] ?? $slug), 'post_name' => $slug, 'post_content' => $html, 'post_excerpt' => sanitize_text_field($p['excerpt'] ?? ''), 'post_status' => 'draft', 'post_author' => 1, 'post_category' => $cat ? [$cat->term_id] : [], 'meta_input' => ['_cb_auto' => 1, 'rank_math_description' => sanitize_text_field($p['excerpt'] ?? ''), 'rank_math_focus_keyword' => sanitize_text_field($p['keyword'] ?? '')]]), true);
