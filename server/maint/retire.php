@@ -1,6 +1,6 @@
 <?php
 // 글을 휴지통으로 옮기고 옛 주소는 남길 글로 연결한다(워드프레스 기본 옛 주소 이동). [hits|apply]
-$map = [24 => 0, 1063 => 0, 287 => 288, 697 => 703, 711 => 703, 824 => 817, 506 => 551, 532 => 551, 528 => 837, 625 => 631];
+$map = [24 => 0, 287 => 288, 697 => 703, 711 => 703, 824 => 817, 506 => 551, 532 => 551, 528 => 837, 625 => 631];
 global $wpdb; $apply = in_array('apply', $args);
 if (in_array('hits', $args)) {
   $c = array_fill_keys(array_merge(array_keys($map), array_values(array_filter($map))), 0); $first = $last = '';
