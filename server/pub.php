@@ -1,6 +1,6 @@
 <?php
 // wp eval-file pub.php <dir> [dry]  : validates posts/*.json, publishes passes, saves failures as drafts
-require_once '/opt/cb/cta.php';
+require_once '/opt/cb/cta.php'; require_once '/opt/cb/photo.php';
 $dir = $args[0]; $dry = in_array('dry', $args);
 $now = new DateTime('now', new DateTimeZone('Asia/Seoul'));
 $ok_days = [$now->format('Y-m-d'), (clone $now)->modify('-1 day')->format('Y-m-d')];
@@ -87,8 +87,9 @@ foreach (glob("$dir/posts/*.json") as $file) {
   $id = wp_insert_post(wp_slash(['post_title' => sanitize_text_field($p['title'] ?? $slug), 'post_name' => $slug, 'post_content' => $html, 'post_excerpt' => sanitize_text_field($p['excerpt'] ?? ''), 'post_status' => 'draft', 'post_author' => 1, 'post_category' => $cat ? [$cat->term_id] : [], 'meta_input' => ['_cb_auto' => 1, 'rank_math_description' => sanitize_text_field($p['excerpt'] ?? ''), 'rank_math_focus_keyword' => sanitize_text_field($p['keyword'] ?? '')]]), true);
   if (is_wp_error($id)) { echo $id->get_error_message() . "\n"; continue; }
   if ($err) { update_post_meta($id, '_cb_errors', $err); continue; }
-  $b = $thumb($p, $slug);
-  if (empty($b['error'])) {
+  $ph = cb_photo_pick(cb_photo_group($p['title']));
+  if ($ph) set_post_thumbnail($id, $ph);
+  elseif (empty(($b = $thumb($p, $slug))['error'])) {
     require_once ABSPATH . 'wp-admin/includes/image.php';
     $a = wp_insert_attachment(['post_mime_type' => 'image/png', 'post_title' => $p['title'], 'post_status' => 'inherit'], $b['file'], $id);
     wp_update_attachment_metadata($a, wp_generate_attachment_metadata($a, $b['file']));

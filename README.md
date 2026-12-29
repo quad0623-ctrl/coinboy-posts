@@ -15,4 +15,4 @@
 | `html` | 태그를 뺀 본문 900자 이상, `<h2>` 2개 이상. `p h2 h3 ul ol li strong table a`만 사용 |
 | `sources` | `[{"name","url"}]` 서로 다른 사이트 2곳 이상. 실제로 읽은 https 페이지만 |
 
-본문 링크는 출처 사이트와 coinboy.blog만 가능합니다. 출처 목록, JBit 안내, 면책 문구는 서버가 붙이므로 원고에 넣지 않습니다.
+대표 사진은 제목을 보고 서버가 고릅니다(`server/photos.json`, Unsplash 무료 사진). 본문 링크는 출처 사이트와 coinboy.blog만 가능합니다. 출처 목록, JBit 안내, 면책 문구는 서버가 붙이므로 원고에 넣지 않습니다.

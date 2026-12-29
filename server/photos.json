@@ -1,0 +1,479 @@
+{
+ "groups": {
+  "btc": {
+   "alt": "비트코인 동전",
+   "ids": [
+    "rhm7H8X5J98",
+    "iGYiBhdNTpE",
+    "Vwp8jU1vdF8",
+    "AA5sf7WTv10",
+    "Am6uICMN9EM",
+    "7E3QGntO66M",
+    "sM4r-swmcoY",
+    "4KJJezDyo3M",
+    "NHRM1u4GD_A",
+    "9pCV2MB65y8",
+    "Lta5b8mPytw",
+    "VkFLGd6JxOQ",
+    "rEoBwI7hNCU"
+   ]
+  },
+  "fed": {
+   "alt": "미국 연방준비제도 관련 은행 건물",
+   "ids": [
+    "Skfy8ljB7X4",
+    "74Fa_EIeLsY",
+    "2_K82gx9Uk8",
+    "a1rstsQZx5Y",
+    "2_4Tp9YaawM",
+    "HG5TSKUb-Cg"
+   ]
+  },
+  "capitol": {
+   "alt": "미국 국회의사당",
+   "ids": [
+    "XWW746i6WoM",
+    "6xafY_AE1LM",
+    "GMCDmnG08X8",
+    "4hlTbLU70Cc",
+    "isg8AL7-6uk",
+    "XU93D-JThyE",
+    "MCWONeEXhC4"
+   ]
+  },
+  "oil": {
+   "alt": "석유 시추 펌프",
+   "ids": [
+    "GrmwVnVSSdU",
+    "R5Ob28wpWzo",
+    "x-EG-R-bUTI",
+    "QjdkpDmMSQA",
+    "gQgGyFHJkzA",
+    "RlE1fta2Txg"
+   ]
+  },
+  "shop": {
+   "alt": "마트에 진열된 상품",
+   "ids": [
+    "ivfp_yxZuYQ",
+    "D6Tu_L3chLE",
+    "Gk8LG7dsHWA",
+    "rWMIbqmOxrY",
+    "IH65r4HEQWQ"
+   ]
+  },
+  "jobs": {
+   "alt": "건설 현장에서 일하는 사람들",
+   "ids": [
+    "X1P1_EDNnok",
+    "VLPUm5wP5Z0",
+    "3yoTPuYR9ZY",
+    "sgYamIzhAhg",
+    "x-ghf9LjrVg"
+   ]
+  },
+  "dollar": {
+   "alt": "미국 달러 지폐",
+   "ids": [
+    "8lnbXtxFGZw",
+    "7aWvQdR36Y0",
+    "XG88BYDSDZA",
+    "BRl69uNXr7g",
+    "wTO6MWpMrJk"
+   ]
+  },
+  "eth": {
+   "alt": "이더리움 동전",
+   "ids": [
+    "vBCVcWUyvyM",
+    "8iIUDnRq87o",
+    "7cmA9ZL5dDk",
+    "uNXmhzcQjxg",
+    "FquLC11A1AI"
+   ]
+  },
+  "wallet": {
+   "alt": "코인 지갑 이미지",
+   "ids": [
+    "VLZ6YOEIN-w",
+    "Vtm64FggqeQ",
+    "o9RNKYNcQU4"
+   ]
+  },
+  "lock": {
+   "alt": "잠긴 자물쇠",
+   "ids": [
+    "mT7lXZPjk7U",
+    "TRjJ_kg0b2w",
+    "bqGBbLq_yfc",
+    "ybtUqjybcjE"
+   ]
+  },
+  "wall": {
+   "alt": "뉴욕 월스트리트와 증권거래소",
+   "ids": [
+    "mHdATQY9fIU",
+    "CeVj8lPBJSc",
+    "KMAED5u3-Xk",
+    "oEGDKf4ZtNg",
+    "XlUINTvg3pI",
+    "4fsCBcZt9H8",
+    "Vhr4lk8gNBk",
+    "1QSXCd0LHVs",
+    "4YFhbgm1keU",
+    "UMfGoM67w48",
+    "ibBxXnSndv4",
+    "6Y6OnwBKk-o",
+    "EY-NsTRYY8A"
+   ]
+  },
+  "gavel": {
+   "alt": "법정에서 쓰는 의사봉",
+   "ids": [
+    "TdNLjGXVH3s",
+    "veNb0DDegzE",
+    "RnfF8SXkzRw",
+    "nSpj-Z12lX0",
+    "b0pNcKAPDSg"
+   ]
+  },
+  "chip": {
+   "alt": "반도체 회로 기판",
+   "ids": [
+    "jXd2FSvcRr8",
+    "FO7JIlwjOtU",
+    "pfR18JNEMv8",
+    "7hR3FrFs4Q0"
+   ]
+  },
+  "rocket": {
+   "alt": "발사되는 로켓",
+   "ids": [
+    "OHOU-5UVIYQ",
+    "uj3hvdfQujI",
+    "-p-KCm6xB9I"
+   ]
+  },
+  "down": {
+   "alt": "하락하는 가격 차트",
+   "ids": [
+    "fiXLQXAhCfk",
+    "VLpWpv3oDB4",
+    "x07ELaNFt34",
+    "N__BnvQ_w18",
+    "RDXcFY5g5O4"
+   ]
+  },
+  "up": {
+   "alt": "상승하는 가격 차트",
+   "ids": [
+    "Q_vhJv5im-8",
+    "9rz5x8LGBb8",
+    "Wb63zqJ5gnE",
+    "RxbkUG80Rag",
+    "K5mPtONmpHM"
+   ]
+  },
+  "chart": {
+   "alt": "거래 화면의 캔들 차트",
+   "ids": [
+    "tFecc1boKYc",
+    "h_H1KtjNOAk",
+    "VM_6EtTAfDQ",
+    "DfjJMVhwH_8",
+    "mp11_hrQXf8",
+    "GnWfl_nnZro"
+   ]
+  },
+  "whale": {
+   "alt": "바다의 고래",
+   "ids": [
+    "P19iVmm7XUA",
+    "mM_e5LFdTp0",
+    "m3KT9kpfWdk",
+    "8t9uyncwnHc"
+   ]
+  },
+  "gold": {
+   "alt": "금괴",
+   "ids": [
+    "iYsrkq5qq0Q",
+    "bN3KYPiAd8k",
+    "-SqpzkQFOgc"
+   ]
+  },
+  "eu": {
+   "alt": "유럽연합 깃발",
+   "ids": [
+    "Pcs3mOL14Sk",
+    "8Yw6tsB8tnc"
+   ]
+  },
+  "russia": {
+   "alt": "모스크바 크렘린 전경",
+   "ids": [
+    "L4jrg4c7928",
+    "IBQw38N-6fM",
+    "KXCRqEHWM_A"
+   ]
+  },
+  "swiss": {
+   "alt": "스위스 국기",
+   "ids": [
+    "SuATc8TPrMQ"
+   ]
+  },
+  "seoul": {
+   "alt": "서울 도심 전경",
+   "ids": [
+    "r9sbgJTJLoE",
+    "2csH9SjutAM",
+    "5htrsUUbFGI"
+   ]
+  },
+  "game": {
+   "alt": "게임 컨트롤러와 오락기",
+   "ids": [
+    "hUD0PUczwJQ",
+    "m3hn2Kn5Bns"
+   ]
+  },
+  "tower": {
+   "alt": "고층 사무 건물",
+   "ids": [
+    "hc7MCn4vk6g",
+    "xB_pp88HcyI",
+    "Vn29R6UZCjI",
+    "5pxiwLtnrco"
+   ]
+  },
+  "robot": {
+   "alt": "인공지능을 표현한 로봇",
+   "ids": [
+    "CjWsslYVnPI"
+   ]
+  },
+  "coins": {
+   "alt": "여러 종류의 암호화폐 동전",
+   "ids": [
+    "kM6QNrgo0YE",
+    "4PljbcYIzyE",
+    "yJpjLD3c9bU",
+    "fsSGgTBoX9Y",
+    "ZAIbez5LTrg"
+   ]
+  },
+  "app": {
+   "alt": "스마트폰으로 보는 코인 시세",
+   "ids": [
+    "OmPqCwX422Y",
+    "3PyBkxgTiL0",
+    "XihAgOYNHn4",
+    "LWD60a5a15I",
+    "699H4PEEEe0"
+   ]
+  },
+  "calc": {
+   "alt": "계산기와 서류",
+   "ids": [
+    "Vs6ip7fsld8",
+    "JhevWHCbVyw",
+    "h2aDKwigQeA"
+   ]
+  },
+  "check": {
+   "alt": "점검표에 표시하는 손",
+   "ids": [
+    "yKnIbJV0RbY",
+    "RLw-UC03Gwc",
+    "fXlL5I0IvK0",
+    "TB7aNN4blTQ"
+   ]
+  },
+  "server": {
+   "alt": "서버와 채굴 장비",
+   "ids": [
+    "UfR_yqIcd4g",
+    "tTjFKPZe1gc"
+   ]
+  },
+  "card": {
+   "alt": "카드로 결제하는 모습",
+   "ids": [
+    "tgquMvhNLc4",
+    "RJQE64NmC_o"
+   ]
+  },
+  "vote": {
+   "alt": "투표소",
+   "ids": [
+    "QpdNe6njPlw",
+    "ls8Kc0P9hAA"
+   ]
+  },
+  "calendar": {
+   "alt": "일정을 표시한 달력",
+   "ids": [
+    "bwOAixLG0uc",
+    "zni0zgb3bkQ"
+   ]
+  },
+  "doge": {
+   "alt": "도지코인 동전",
+   "ids": [
+    "rfUl0Lfyays",
+    "zblzjbnJa8k"
+   ]
+  }
+ },
+ "rules": [
+  [
+   "도지",
+   "doge"
+  ],
+  [
+   "P2E|웹3 게임",
+   "game"
+  ],
+  [
+   "스페이스X",
+   "rocket"
+  ],
+  [
+   "러시아",
+   "russia"
+  ],
+  [
+   "스위스",
+   "swiss"
+  ],
+  [
+   "유럽|MiCA",
+   "eu"
+  ],
+  [
+   "트레이딩 봇",
+   "robot"
+  ],
+  [
+   "삼성전자|코스피|한국",
+   "seoul"
+  ],
+  [
+   "트레저|콜드카드|하드웨어 지갑",
+   "wallet"
+  ],
+  [
+   "해시|Luxor|BIP-110",
+   "server"
+  ],
+  [
+   "해킹|무단 발행|유출 사고",
+   "lock"
+  ],
+  [
+   "바이낸스|MEXC|출금",
+   "app"
+  ],
+  [
+   "비자|OUSD",
+   "card"
+  ],
+  [
+   "세금",
+   "calc"
+  ],
+  [
+   "선거",
+   "vote"
+  ],
+  [
+   "채굴",
+   "server"
+  ],
+  [
+   "SEC|CFTC|규칙|FAQ",
+   "gavel"
+  ],
+  [
+   "법안|클래리티|클로처|백악관|규제",
+   "capitol"
+  ],
+  [
+   "켈리|포지션 사이징|적정 가격",
+   "calc"
+  ],
+  [
+   "손절|체크리스트|확인할 것|확인할 5",
+   "check"
+  ],
+  [
+   "고래",
+   "whale"
+  ],
+  [
+   "(?<!이)유가|중동|(?<![가-힣])이란|전쟁",
+   "oil"
+  ],
+  [
+   "고용|일자리",
+   "jobs"
+  ],
+  [
+   "물가|CPI|PPI|PCE",
+   "shop"
+  ],
+  [
+   "FOMC|연준|금리|잭슨홀|페드워치",
+   "fed"
+  ],
+  [
+   "바이백|국채|달러 강세|재무장관|스테이블코인|예금토큰",
+   "dollar"
+  ],
+  [
+   "(?<![가-힣])금이|디베이스먼트",
+   "gold"
+  ],
+  [
+   "반도체|AI주|젠슨|기술주",
+   "chip"
+  ],
+  [
+   "앤트로픽|AI 코인|DePIN",
+   "robot"
+  ],
+  [
+   "스트래티지|세일러|코인베이스|골드만|JP모건|재무",
+   "tower"
+  ],
+  [
+   "ETF.*(이더|이더리움)|이더리움|이더",
+   "eth"
+  ],
+  [
+   "리플|솔라나|알트|아발란체|RWA|토큰화|BNB",
+   "coins"
+  ],
+  [
+   "나스닥|주식|ETF|MSCI|프랭클린|블랙록",
+   "wall"
+  ],
+  [
+   "일정|주간|만기",
+   "calendar"
+  ],
+  [
+   "이동평균|데드크로스|백테스팅|추세|휩소|옵션|미결제|매물|지지|저항|거래량",
+   "chart"
+  ],
+  [
+   "하락|붕괴|급락|이탈|최저|하회|청산|떨어|위협|시험|공방|손실",
+   "down"
+  ],
+  [
+   "돌파|회복|상승|급등|반등|오를|올랐|오른",
+   "up"
+  ]
+ ]
+}
