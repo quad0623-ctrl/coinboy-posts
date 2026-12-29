@@ -14,3 +14,8 @@ add_filter('generate_post_date_output', function ($o) {
   $d = is_singular('post') ? get_post_meta(get_the_ID(), '_cb_reviewed', true) : '';
   return $d ? $o . '<span class="cb-updated">수정: ' . esc_html(wp_date('Y년 m월 d일', strtotime("$d 12:00"))) . '</span> ' : $o;
 });
+// 워드프레스 글이 아닌 운빨테스트 웹앱도 사이트맵에 넣는다
+add_filter('rank_math/sitemap/page_content', function ($x) {
+  $f = ABSPATH . 'gatchatest/index.html';
+  return is_file($f) ? $x . "\t<url>\n\t\t<loc>https://coinboy.blog/gatchatest/</loc>\n\t\t<lastmod>" . gmdate('c', filemtime($f)) . "</lastmod>\n\t</url>\n" : $x;
+});
