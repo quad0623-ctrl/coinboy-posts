@@ -46,6 +46,8 @@ add_action('wp', function () {
   ob_start(fn($h) => preg_replace('#<style id="coinboy-editorial-css">.*?</style>#s', '', $h));
   if (is_front_page()) { add_filter('generate_show_title', '__return_false'); add_filter('the_content', fn($c) => in_the_loop() ? cb_d_home() : $c, 300); }
   add_filter('sidebars_widgets', fn($s) => ['wp_inactive_widgets' => []]);
+  add_filter('get_search_form', fn($f) => $l === 'ko' ? cb_d_form('cb-q3') . cb_d_chips() : $f);
+  if (is_page()) remove_action('generate_after_header', 'generate_featured_page_header', 10);
   // 머리 부분: 검색, 화면 밝기
   add_action('generate_after_header_content', function () use ($l) { echo '<div class="cb-tb">' . ($l === 'ko' ? '<button type="button" data-cb="search" aria-label="검색">' . cb_d_ico('search') . '</button>' : '') . '<button type="button" data-cb="theme" aria-label="' . ['ko' => '밝은 화면과 어두운 화면 바꾸기', 'en' => 'Switch light and dark', 'ja' => '明るさを切り替える'][$l] . '">' . cb_d_ico('moon') . '</button></div>'; }, 20);
   // 글: 제목 먼저, 사진은 그 아래

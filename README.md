@@ -24,3 +24,8 @@
 - 이미 있는 글(`server/maint/titles.json`)과 같은 질문이면 쓰지 않습니다.
 
 대표 사진은 제목을 보고 서버가 고릅니다(`server/photos.json`, Unsplash 무료 사진). 본문 링크는 출처 사이트와 coinboy.blog만 가능합니다. 출처 목록, JBit 안내, 면책 문구는 서버가 붙이므로 원고에 넣지 않습니다.
+
+## 화면 디자인
+- `server/cb-design.php`, `cb-design.css`, `cb-design.js.txt`가 화면 전체를 만든다. 첫 화면, 관련 글, 목차 접기, 읽는 시간은 글을 올리면 자동으로 채워지므로 본문에 따로 넣지 않는다.
+- 끄기: `wp option update cb_design_on 0`
+- `server/maint/hub.php`는 더 이상 쓰지 않는다.
