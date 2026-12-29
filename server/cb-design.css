@@ -184,7 +184,7 @@ body.cb-d{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .cb-d .inside-header.grid-container{height:54px;padding:0 8px 0 20px;flex-wrap:wrap}
 .cb-d .cb-tb{margin-left:auto}
 .cb-d #site-navigation{order:9;margin:0;position:absolute;top:54px;left:0;right:0;width:100%}
-.cb-d #site-navigation.toggled{background:var(--bg);border-bottom:1px solid var(--ln)}
+.cb-d.cb-d #site-navigation.toggled{margin:0;box-shadow:0 14px 24px rgba(8,15,28,.12);background:var(--bg);border-bottom:1px solid var(--ln)}
 .cb-d .main-navigation .main-nav ul li a{line-height:50px;padding:0 20px;font-size:16.5px}
 .cb-hero{padding:30px 0 0;text-align:left}.cb-d .cb-hero.cb-hero p{margin:0 0 18px}
 .cb-hero .cb-chips{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:14px -20px 0;padding:0 20px 4px;scrollbar-width:none}
