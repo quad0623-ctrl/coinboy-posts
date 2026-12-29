@@ -12,6 +12,7 @@ function cb_lang_set($id) {
 if (cb_lang() !== 'ko') {
   add_filter('locale', fn() => cb_lang() === 'ja' ? 'ja' : 'en_US');
   add_filter('option_blogname', fn() => 'Coinboy');
+  add_filter('rank_math/opengraph/facebook/og_site_name', fn() => 'Coinboy');
   add_filter('option_blogdescription', fn() => cb_lang() === 'ja' ? '無料の仮想通貨計算機' : 'Free crypto calculators');
   add_filter('wp_nav_menu_items', function ($h, $a) {
     if (($a->theme_location ?? '') !== 'primary') return $h;
