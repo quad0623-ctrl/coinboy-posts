@@ -1,16 +1,20 @@
-function cbCalc(t,v){
-var n=function(x){var a=Math.abs(x);return x.toLocaleString('ko-KR',{maximumFractionDigits:a>=1000?0:a>=1?2:8})},p=function(x){return x.toLocaleString('ko-KR',{maximumFractionDigits:2})+'%'};
-for(var k in v)if(!(v[k]>0))return '모든 칸에 0보다 큰 숫자를 넣어 주세요.';
+var cbCalcText={
+ko:['ko-KR','모든 칸에 0보다 큰 숫자를 넣어 주세요.','새 평균 단가','평균 단가 변화','전체 수량','전체 투자금','본전까지 필요한 상승률','이미 본전 이상','레버리지는 1 이상이어야 합니다.','유지 증거금률이 처음 증거금보다 큽니다. 레버리지나 유지 증거금률을 확인해 주세요.','롱 청산 가격','없음','롱: 청산까지 하락률','숏 청산 가격','숏: 청산까지 상승률','손절 가격은 매수 가격보다 낮아야 합니다.','비율은 100% 이하로 넣어 주세요.','최대 매수 금액',' (투자금 전부)','매수 수량','손절 폭','손절할 때 잃는 돈','손절 뒤 이 매수분의 본전에 필요한 상승률'],
+en:['en-US','Enter a number greater than 0 in every field.','New average price','Change in average price','Total amount held','Total invested','Rise needed to break even','Already at or above break-even','Leverage must be 1 or higher.','The maintenance margin is larger than your initial margin. Check the leverage or the rate.','Long liquidation price','None','Long: drop to liquidation','Short liquidation price','Short: rise to liquidation','The stop-loss price must be below the buy price.','Enter 100% or less.','Maximum position size',' (all capital)','Amount to buy','Distance to stop','Loss if stopped out','Gain needed to recover this position'],
+ja:['ja-JP','すべての欄に0より大きい数字を入力してください。','新しい平均取得単価','平均取得単価の変化','合計数量','合計投資額','元本回復に必要な上昇率','すでに元本以上','レバレッジは1以上にしてください。','維持証拠金が最初の証拠金より大きくなっています。レバレッジか維持証拠金率を確認してください。','ロングの清算価格','なし','ロング：清算までの下落率','ショートの清算価格','ショート：清算までの上昇率','損切り価格は購入価格より低くしてください。','割合は100%以下で入力してください。','最大購入金額','（資金全額）','購入数量','損切り幅','損切り時の損失額','損切り後、この購入分の回復に必要な上昇率']};
+function cbCalc(t,v,g){var K=cbCalcText[g]||cbCalcText.ko;
+var n=function(x){var a=Math.abs(x);return x.toLocaleString(K[0],{maximumFractionDigits:a>=1000?0:a>=1?2:8})},p=function(x){return x.toLocaleString(K[0],{maximumFractionDigits:2})+'%'};
+for(var k in v)if(!(v[k]>0))return K[1];
 if(t==='avg'){var q=v.m2/v.p2,Q=v.q1+q,T=v.p1*v.q1+v.m2,A=T/Q,u=(A/v.p2-1)*100;
-return [['새 평균 단가',n(A)],['평균 단가 변화',p((A/v.p1-1)*100)],['전체 수량',n(Q)],['전체 투자금',n(T)],['본전까지 필요한 상승률',u>0?p(u):'이미 본전 이상']]}
-if(t==='liq'){var m=v.m/100;if(v.l<1)return '레버리지는 1 이상이어야 합니다.';if(m*v.l>=1)return '유지 증거금률이 처음 증거금보다 큽니다. 레버리지나 유지 증거금률을 확인해 주세요.';
+return [[K[2],n(A)],[K[3],p((A/v.p1-1)*100)],[K[4],n(Q)],[K[5],n(T)],[K[6],u>0?p(u):K[7]]]}
+if(t==='liq'){var m=v.m/100;if(v.l<1)return K[8];if(m*v.l>=1)return K[9];
 var a=v.e*(1-1/v.l)/(1-m),b=v.e*(1+1/v.l)/(1+m);
-return [['롱 청산 가격',a>0?n(a):'없음'],['롱: 청산까지 하락률',a>0?p((1-a/v.e)*100):'-'],['숏 청산 가격',n(b)],['숏: 청산까지 상승률',p((b/v.e-1)*100)]]}
-if(v.s>=v.b)return '손절 가격은 매수 가격보다 낮아야 합니다.';if(v.r>100)return '비율은 100% 이하로 넣어 주세요.';
+return [[K[10],a>0?n(a):K[11]],[K[12],a>0?p((1-a/v.e)*100):'-'],[K[13],n(b)],[K[14],p((b/v.e-1)*100)]]}
+if(v.s>=v.b)return K[15];if(v.r>100)return K[16];
 var d=1-v.s/v.b,L=v.c*v.r/100,z=L/d,c=z>v.c;if(c)z=v.c;
-return [['최대 매수 금액',n(z)+(c?' (투자금 전부)':'')],['매수 수량',n(z/v.b)],['손절 폭',p(d*100)],['손절할 때 잃는 돈',n(z*d)],['손절 뒤 이 매수분의 본전에 필요한 상승률',p((1/(1-d)-1)*100)]]}
+return [[K[17],n(z)+(c?K[18]:'')],[K[19],n(z/v.b)],[K[20],p(d*100)],[K[21],n(z*d)],[K[22],p((1/(1-d)-1)*100)]]}
 if(typeof document!=='undefined')document.querySelectorAll('.cb-calc').forEach(function(f){
 var g=function(){var v={},o=f.querySelector('.o');f.querySelectorAll('input').forEach(function(i){var s=i.value.replace(/[,\s]/g,'');v[i.name]=/^\d*\.?\d+$/.test(s)?+s:NaN});
-var r=cbCalc(f.dataset.type,v);o.textContent='';if(typeof r==='string'){var e=document.createElement('p');e.textContent=r;o.appendChild(e);return}
+var r=cbCalc(f.dataset.type,v,f.dataset.lang);o.textContent='';if(typeof r==='string'){var e=document.createElement('p');e.textContent=r;o.appendChild(e);return}
 var l=document.createElement('dl');r.forEach(function(x){var w=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=x[0];b.textContent=x[1];w.appendChild(a);w.appendChild(b);l.appendChild(w)});o.appendChild(l)};
 f.addEventListener('input',g);g()});

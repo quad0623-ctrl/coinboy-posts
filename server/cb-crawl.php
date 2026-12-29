@@ -17,5 +17,6 @@ add_filter('generate_post_date_output', function ($o) {
 // 워드프레스 글이 아닌 운빨테스트 웹앱도 사이트맵에 넣는다
 add_filter('rank_math/sitemap/page_content', function ($x) {
   $f = ABSPATH . 'gatchatest/index.html';
-  return is_file($f) ? $x . "\t<url>\n\t\t<loc>https://coinboy.blog/gatchatest/</loc>\n\t\t<lastmod>" . gmdate('c', filemtime($f)) . "</lastmod>\n\t</url>\n" : $x;
+  if (is_file($f)) foreach (['', 'ko/', 'en/', 'ja/', 'zh-tw/'] as $l) if ($l === '' || is_file(dirname($f) . "/{$l}index.php")) $x .= "\t<url>\n\t\t<loc>https://coinboy.blog/gatchatest/$l</loc>\n\t\t<lastmod>" . gmdate('c', filemtime($f)) . "</lastmod>\n\t</url>\n";
+  return $x;
 });
