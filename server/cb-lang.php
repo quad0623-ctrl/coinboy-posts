@@ -20,6 +20,11 @@ if (cb_lang() !== 'ko') {
     foreach ($u as $i => $x) $o .= '<li class="menu-item"><a href="' . home_url($x) . "\">$n[$i]</a></li>";
     return $o;
   }, 10, 2);
+  // 한국어 하단 문구와 앱 소개, 큰 대표 사진은 빼고 짧은 안내만 보여 준다
+  add_filter('sidebars_widgets', fn() => ['wp_inactive_widgets' => []]);
+  add_filter('generate_copyright', fn() => '© ' . wp_date('Y') . ' Coinboy. ' . (cb_lang() === 'ja' ? '掲載内容は参考情報であり、投資を勧めるものではありません。' : 'For reference only, not investment advice.'), 999);
+  add_action('wp', function () { remove_action('generate_after_header', 'generate_featured_page_header', 10); });
+  add_filter('the_content', fn($c) => str_replace('>목차<', cb_lang() === 'ja' ? '>目次<' : '>Contents<', $c), 150);
   add_action('wp_head', function () { echo '<style>.gtranslate_wrapper,.gt_float_switcher{display:none!important}</style>'; });
 }
 add_action('wp_head', function () {
