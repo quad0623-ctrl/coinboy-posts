@@ -10,7 +10,7 @@ $mark = '초보자를 위한 기준'; $pos = strpos($x, $mark); $pos = $pos ? st
 if ($pos !== false && strpos($x, '이렇게 변한다') === false) $x = substr($x, 0, $pos) . $t . substr($x, $pos);
 $x = preg_replace('#(<h2[^>]*>)마진 비율 보는 법#u', '$1마진 비율(Margin Ratio) 뜻과 보는 법', $x, 1, $n);
 $h = get_post(82)->post_content; $g = '';
-foreach ([132, 141, 247, 430, 901, 648, 404, 689, 622, 898] as $id) $g .= '<li><a href="' . esc_url(get_permalink($id)) . '">' . esc_html($id == 132 ? '격리와 교차 마진 차이, 마진 비율(Margin Ratio) 보는 법' : get_the_title($id)) . '</a></li>';
+foreach ([132, 141, 247, 430, 901, 648, 404, 689, 622, 898] as $id) $g .= '<li><a href="' . esc_url(get_permalink($id)) . '">' . esc_html(get_the_title($id)) . '</a></li>';
 $h2 = preg_replace('#<ul class="cbh-guides">.*?</ul>#s', '<ul class="cbh-guides">' . $g . '</ul>', $h, 1, $a);
 $h2 = preg_replace('#(<h2>처음이라면 먼저 읽을 글</h2>)(<a [^>]*>[^<]*</a>)?#u', '$1<a href="/all-posts/">전체 글 모음</a>', $h2, 1, $b);
 echo "132 insert " . ($pos !== false ? 1 : 0) . " head $n home $a $b page " . ($pg ? $pg->ID : 'new') . "\n";
@@ -19,7 +19,7 @@ if (!$apply) return;
 $d = ['post_title' => '전체 글 모음', 'post_name' => 'all-posts', 'post_type' => 'page', 'post_status' => 'publish', 'post_author' => 1, 'post_content' => wp_slash($c), 'comment_status' => 'closed']; if ($pg) $d['ID'] = $pg->ID;
 $id = wp_insert_post($d); update_post_meta($id, 'rank_math_description', '코인보이의 투자 가이드와 코인 시황 글을 한 페이지에 모았습니다. 제목을 보고 필요한 글을 바로 찾을 수 있습니다.');
 $now = ['post_modified' => current_time('mysql'), 'post_modified_gmt' => current_time('mysql', 1)];
-$wpdb->update($wpdb->posts, ['post_content' => $x, 'post_title' => '격리와 교차 마진 차이, 마진 비율(Margin Ratio) 보는 법'] + $now, ['ID' => 132]); clean_post_cache(132);
+$wpdb->update($wpdb->posts, ['post_content' => $x] + $now, ['ID' => 132]); clean_post_cache(132);
 $wpdb->update($wpdb->posts, ['post_content' => $h2] + $now, ['ID' => 82]); clean_post_cache(82);
 $loc = get_nav_menu_locations(); if (!empty($loc['primary']) && !in_array('전체 글', wp_list_pluck(wp_get_nav_menu_items($loc['primary']), 'title'))) wp_update_nav_menu_item($loc['primary'], 0, ['menu-item-title' => '전체 글', 'menu-item-object' => 'page', 'menu-item-object-id' => $id, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish']);
 echo "APPLIED page $id\n";
