@@ -223,3 +223,7 @@ body.cb-d{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .cb-d .entry-content .wp-block-latest-posts li{flex-direction:column;gap:2px}
 }
 @media print{.cb-bn,.cb-tb,.cb-pg{display:none!important}}
+/* 본문의 큰 글자와 앱 받기 줄 */
+.cb-d .entry-content p:is(.has-large-font-size,.has-x-large-font-size,.has-medium-font-size){font-size:1.05em!important}
+.cb-d .entry-content p.has-large-font-size>a[href*="play.google.com"]{display:block;padding:14px 18px;border-radius:12px;background:var(--ac);text-align:center;text-decoration:none;line-height:1.5}
+.cb-d .entry-content p.has-large-font-size>a[href*="play.google.com"] strong{color:var(--bg)}

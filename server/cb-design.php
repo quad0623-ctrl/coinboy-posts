@@ -46,6 +46,7 @@ add_action('wp', function () {
   ob_start(fn($h) => preg_replace('#<style id="coinboy-editorial-css">.*?</style>#s', '', $h));
   if (is_front_page()) { add_filter('generate_show_title', '__return_false'); add_filter('the_content', fn($c) => in_the_loop() ? cb_d_home() : $c, 300); }
   add_filter('sidebars_widgets', fn($s) => ['wp_inactive_widgets' => []]);
+  add_filter('the_content', fn($c) => str_replace('<strong>[👉 Google Play에서 JBit 다운로드하고 무료로 시작하기]</strong>', '<strong>Google Play에서 JBit 무료로 받기</strong>', $c), 150);
   add_filter('get_search_form', fn($f) => $l === 'ko' ? cb_d_form('cb-q3') . cb_d_chips() : $f);
   if (is_page()) remove_action('generate_after_header', 'generate_featured_page_header', 10);
   // 머리 부분: 검색, 화면 밝기
