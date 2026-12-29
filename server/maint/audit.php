@@ -15,8 +15,8 @@ foreach ($ps as $p) {
 $N = count($ps);
 foreach ($v as $i => $w) { $s = 0; foreach ($w as $a => $n) { $w[$a] = (1 + log($n)) * log($N / $df[$a]); $s += $w[$a] ** 2; } foreach ($w as $a => $_) $w[$a] /= sqrt($s); $v[$i] = $w; }
 $rows = []; $pairs = []; $ids = array_keys($v);
-foreach ($ids as $x => $i) for ($y = $x + 1; $y < count($ids); $y++) { $j = $ids[$y]; $d = 0; foreach ($v[$i] as $a => $n) if (isset($v[$j][$a])) $d += $n * $v[$j][$a]; if ($d > 0.33) $pairs["$i-$j"] = round($d, 2); }
+foreach ($ids as $x => $i) for ($y = $x + 1; $y < count($ids); $y++) { $j = $ids[$y]; $d = 0; foreach ($v[$i] as $a => $n) if (isset($v[$j][$a])) $d += $n * $v[$j][$a]; if ($d > 0.12) $pairs["$i-$j"] = round($d, 2); }
 arsort($pairs);
 foreach ($ps as $p) { $u = isset($skip[$h(urldecode($p->post_name))]); $hit += $u; $rows[] = $p->ID . (has_category('cointip', $p) ? 'g' : 'n') . ($u ? '-' : '+') . $len[$p->ID] . '/' . ($in[$p->ID] ?? 0); }
-echo "posts $N unindexed-matched $hit of " . count($skip) . "\n" . implode(' ', $rows) . "\nPAIRS " . count($pairs) . "\n"; foreach (array_slice($pairs, 0, 90, true) as $k => $d) echo "$k:$d ";
+echo "posts $N unindexed-matched $hit of " . count($skip) . "\n" . implode(' ', $rows) . "\nPAIRS " . count($pairs) . "\n"; foreach (array_slice($pairs, 0, 110, true) as $k => $d) echo "$k:$d ";
 echo "\nTAGS " . wp_count_terms(['taxonomy' => 'post_tag']) . "\n";
