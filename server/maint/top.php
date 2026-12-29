@@ -1,0 +1,7 @@
+<?php
+// 7~11월 글을 최근 방문(사람 추정)이 많은 순서로 보여 준다. 읽기 전용. [show 번호...] 는 본문 출력
+if (($args[0] ?? '') === 'show') { foreach (array_slice($args, 1) as $id) { $p = get_post($id); $c = $p->post_content; $e = strpos($c, 'class="cb-cta"'); echo "##### $id $p->post_title ($p->post_date)\n" . trim(preg_replace('/\n\s*\n+/', "\n", html_entity_decode(strip_tags(preg_replace('#</(p|li|h2|h3|tr)>#', "\n", $e ? substr($c, 0, $e) : $c))))) . "\n"; } return; }
+$done = array_map('intval', array_merge(...array_map(fn($f) => array_keys(json_decode(file_get_contents(__DIR__ . "/$f.json"), true)), ['rewrite', 'merge', 'tax']))); $hit = [];
+foreach (glob('/tmp/cb-hits.txt') as $f) foreach (file($f, FILE_IGNORE_NEW_LINES) as $l) if (preg_match('/^\s*(\d+) (\S+)/', $l, $m)) { $k = strtolower(urldecode(trim($m[2], '/'))); $hit[$k] = ($hit[$k] ?? 0) + (int) $m[1]; }
+$r = []; foreach (get_posts(['numberposts' => -1, 'date_query' => [['after' => '2026-06-30', 'before' => '2026-12-01']]]) as $p) { if (in_array($p->ID, $done)) continue; $n = $hit[strtolower(urldecode($p->post_name))] ?? 0; $r[] = [$n, $p->ID, substr($p->post_date, 0, 10), preg_match('/<h2>출처/u', $p->post_content), get_the_category($p->ID)[0]->slug ?? '', $p->post_title]; }
+usort($r, fn($a, $b) => $b[0] <=> $a[0]); echo count($r) . " posts, no source " . count(array_filter($r, fn($x) => !$x[3])) . "\n"; foreach (array_slice($r, 0, 30) as $x) echo implode(' ', $x) . "\n";
