@@ -1,0 +1,10 @@
+(function(){var d=document,r=d.documentElement,s=d.getElementById('cb-sd');
+d.addEventListener('click',function(e){if(s&&e.target===s){s.close();return}var b=e.target.closest('[data-cb]');if(!b)return;var a=b.dataset.cb;
+if(a==='search'&&s){s.showModal();s.querySelector('input').focus()}
+if(a==='close')s.close();
+if(a==='theme'){var t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('cb-theme',t)}catch(x){}}
+if(a==='share'){var u=b.dataset.url,l=b.querySelector('span');if(navigator.share)navigator.share({title:b.dataset.title,url:u}).catch(function(){});else navigator.clipboard.writeText(u).then(function(){l.textContent='주소를 복사했습니다'},function(){l.textContent=u})}});
+var i=d.querySelector('.cb-pg i'),c=d.querySelector('.entry-content');if(i&&c){var f=function(){var b=c.getBoundingClientRect(),h=b.height-innerHeight;i.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,-b.top/h)):0)+')'};addEventListener('scroll',f,{passive:true});f()}
+var q=d.getElementById('cb-f');if(q)q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();d.querySelectorAll('.wp-block-latest-posts li').forEach(function(x){x.hidden=v&&x.textContent.toLowerCase().indexOf(v)<0})});
+if(innerWidth>=900)d.querySelectorAll('.cb-toc').forEach(function(x){x.open=true});
+var g=d.getElementById('cb-gt'),w=d.querySelector('.gtranslate_wrapper');if(g&&w)g.appendChild(w)})();

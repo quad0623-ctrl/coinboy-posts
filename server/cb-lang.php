@@ -37,5 +37,5 @@ add_filter('the_content', function ($c) {
   if (!is_singular() || !in_the_loop() || !is_main_query()) return $c; $s = cb_lang_set(get_the_ID()); if (!$s) return $c;
   $n = ['ko' => '한국어', 'en' => 'English', 'ja' => '日本語']; $o = [];
   foreach ($s as $l => $u) $o[] = $l === cb_lang() ? "<strong>$n[$l]</strong>" : '<a href="' . esc_url($u) . "\" hreflang=\"$l\" lang=\"$l\">$n[$l]</a>";
-  return '<p class="cb-langs"><small>' . implode(' · ', $o) . "</small></p>\n" . $c;
+  return $c . '<p class="cb-langs"><small>' . implode(' · ', $o) . "</small></p>\n";
 }, 200);
