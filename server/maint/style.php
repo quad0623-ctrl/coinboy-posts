@@ -4,7 +4,7 @@ $css = preg_replace('~\n?/\* cb-post \*/.*?/\* /cb-post \*/~s', '', wp_get_custo
 $css .= <<<'C'
 
 /* cb-post */
-body.single .page-header-image-single,body.single .featured-image.page-header-image-single{display:block!important;max-width:820px;margin:20px auto 0;padding:0}
+body.single .page-header-image-single,body.single .featured-image.page-header-image-single{display:block!important;max-width:820px;margin:0 auto 26px;padding:0}
 body.single .page-header-image-single img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 body.postid-259 .page-header-image-single,body.postid-264 .page-header-image-single,body.postid-1063 .page-header-image-single{display:none!important}
 body.single .entry-content ul,body.single .entry-content ol{margin-left:1.3em;padding-left:0}
