@@ -3,7 +3,7 @@
 remove_action('wp_head', 'feed_links_extra', 3);
 add_filter('feed_links_show_comments_feed', '__return_false');
 add_action('template_redirect', function () {
-  if (!is_feed() || (is_home() && !is_comment_feed())) return;
+  if (!is_feed() || !(is_comment_feed() || is_archive() || is_singular() || is_search())) return; // 기본 /feed/는 유지
   wp_safe_redirect(preg_replace('#(comments/)?feed(/[a-z0-9]+)?/?(\?.*)?$#', '', home_url($_SERVER['REQUEST_URI'])), 301); exit;
 }, 1);
 add_filter('robots_txt', fn($t) => $t . "\nUser-agent: MJ12bot\nDisallow: /\n", 99);

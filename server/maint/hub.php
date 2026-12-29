@@ -2,7 +2,7 @@
 // 전체 글 모음 페이지, 홈과 메뉴 연결, 마진 비율 글 보강 [apply]
 global $wpdb; $apply = in_array('apply', $args);
 $list = fn($cat, $h, $t) => "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">$h</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>$t</p>\n<!-- /wp:paragraph -->\n" . '<!-- wp:latest-posts {"categories":[{"id":' . $cat . '}],"postsToShow":1000,"displayPostDate":true} /-->' . "\n";
-$c = $list(33, '투자 가이드', '날짜와 상관없이 읽을 수 있는 초보 가이드입니다.') . $list(32, '코인 시황', '그날의 가격과 뉴스를 정리한 글입니다. 가격은 글을 쓴 날 기준입니다.');
+$c = $list(33, '투자 가이드', '초보 투자자가 자주 묻는 질문과 실수를 줄이는 방법을 모았습니다.') . $list(32, '코인 시황', '그날의 가격과 뉴스를 정리한 글입니다. 가격은 글을 쓴 날 기준입니다.');
 $pg = get_page_by_path('all-posts');
 $p = get_post(132); $x = $p->post_content;
 $t = '<h3>가격이 떨어질 때 마진 비율은 이렇게 변한다</h3>' . "\n" . '<p>격리 마진 100달러로 10배 롱(포지션 1,000달러)을 열고, 유지 증거금이 포지션 크기의 0.5%라고 가정한 계산입니다. 수수료와 펀딩비는 뺐습니다.</p>' . "\n" . '<table><thead><tr><th>가격 하락</th><th>남은 증거금</th><th>유지 증거금</th><th>마진 비율</th></tr></thead><tbody><tr><td>0%</td><td>100달러</td><td>5.00달러</td><td>5%</td></tr><tr><td>5%</td><td>50달러</td><td>4.75달러</td><td>9.5%</td></tr><tr><td>8%</td><td>20달러</td><td>4.60달러</td><td>23%</td></tr><tr><td>9%</td><td>10달러</td><td>4.55달러</td><td>45.5%</td></tr><tr><td>9.5%</td><td>5달러</td><td>4.53달러</td><td>90.5%</td></tr></tbody></table>' . "\n" . '<p>하락 폭이 8%에서 9.5%로 1.5%포인트 늘어나는 동안 비율은 23%에서 90.5%로 뛰었습니다. 마진 비율이 낮아 보여도 청산까지 남은 가격 차이를 따로 확인해야 하는 이유입니다.</p>' . "\n";
