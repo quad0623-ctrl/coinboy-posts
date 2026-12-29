@@ -46,4 +46,7 @@ $L = [132 => ['liquidation-price-calculator', '내 청산 가격 계산해 보�
 foreach ($L as $id => [$s, $t]) { $c = get_post($id)->post_content; if (strpos($c, "/$s/") !== false) continue; $k = strpos($c, '</ul>', strpos($c, 'cb-keybox')); $e = strpos($c, '</div>', $k); if ($k === false || $e === false) { echo "no box $id\n"; continue; } $e += 6; $n++;
   if ($apply) { $wpdb->update($wpdb->posts, ['post_content' => substr($c, 0, $e) . "\n<p>🧮 " . $C($s, $t) . '</p>' . substr($c, $e)], ['ID' => $id]); clean_post_cache($id); } }
 $h = get_post(82)->post_content; $li = ''; foreach ($A as $s => $x) $li .= "<li><a href=\"https://coinboy.blog/$s/\">$x[0]</a></li>";
-$b = '<div class="cbh-calc"><h2>코인 계산기</h2><ul class="cbh-guides">' . $li . '</ul></div>'; $q = strpos($h, '<h2>처음이라면 먼저 읽을 글</h2>'); echo 'home at ' . var_export($q, true) . ' ' . substr($h, max(0, $q - 160), 160) . " | links $n\n";
+$b = '<div class="cbh-head"><h2>코인 계산기</h2></div>' . "\n" . '<ul class="cbh-guides cbh-calc">' . $li . "</ul>\n"; $m = '<div class="cbh-head"><h2>처음이라면 먼저 읽을 글</h2>'; $q = substr_count($h, $m);
+if ($apply && $q === 1 && strpos($h, 'cbh-calc') === false) { $wpdb->update($wpdb->posts, ['post_content' => str_replace($m, $b . $m, $h), 'post_modified' => current_time('mysql'), 'post_modified_gmt' => current_time('mysql', 1)], ['ID' => 82]); clean_post_cache(82); }
+echo "home $q links $n\n"; foreach ($ids as $i) echo $i . ' ' . get_permalink($i) . ' thumb ' . get_post_thumbnail_id($i) . "\n";
+if ($apply) { RankMath\Sitemap\Cache::invalidate_storage(); }
