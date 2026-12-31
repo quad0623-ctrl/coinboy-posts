@@ -29,3 +29,6 @@
 - `server/cb-design.php`, `cb-design.css`, `cb-design.js.txt`가 화면 전체를 만든다. 첫 화면, 관련 글, 목차 접기, 읽는 시간은 글을 올리면 자동으로 채워지므로 본문에 따로 넣지 않는다.
 - 끄기: `wp option update cb_design_on 0`
 - `server/maint/hub.php`는 더 이상 쓰지 않는다.
+
+## 방문 집계
+- `server/cb-stat.php`, `cb-stat.js.txt`: 출처(X, 스레드, 인스타그램, 구글, 네이버)별 방문 수만 센다. SNS 링크에는 `?utm_source=x` 또는 `?utm_source=threads`를 붙인다.

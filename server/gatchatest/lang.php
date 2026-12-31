@@ -24,5 +24,6 @@ $s = preg_replace_callback('/<meta charset="UTF-8">/i', fn($m) => $m[0] . "\n   
 $s = preg_replace('/(<h1 id="mainAppTitle"[^>]*>)[^<]*/u', '${1}' . $name, $s, 1);
 $i = strrpos($s, '<script src="./play.js'); $about = "<section class=\"lt-about\"><h2>$h2</h2><ul><li>" . implode('</li><li>', $li) . "</li></ul><p>$p</p></section>\n    ";
 $s = $i === false ? $s : substr($s, 0, $i) . $about . substr($s, $i);
+$j = __DIR__ . '/../wp-content/mu-plugins/cb-stat.js.txt'; if (is_file($j) && ($i = strrpos($s, '</body>')) !== false) $s = substr($s, 0, $i) . '<script>' . file_get_contents($j) . '</script>' . substr($s, $i);
 header('Content-Type: text/html; charset=UTF-8'); header('Cache-Control: no-cache');
 echo $s;

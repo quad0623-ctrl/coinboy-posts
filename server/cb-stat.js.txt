@@ -1,0 +1,4 @@
+(function(){try{if(navigator.webdriver)return;var u=new URL(location.href),s=(u.searchParams.get('utm_source')||'').toLowerCase(),h='';try{h=new URL(document.referrer).hostname}catch(e){}
+if(!s&&h===location.hostname)return;
+s=['x','threads','instagram'].indexOf(s)>=0?s:/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(h)?'x':/threads\.(com|net)$/.test(h)?'threads':/instagram\.com$/.test(h)?'instagram':/(^|\.)google\./.test(h)?'google':/naver\.com$/.test(h)?'naver':h?'other':'direct';
+fetch('/wp-json/cb/v1/hit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({s:s,p:u.pathname})})}catch(e){}})();
