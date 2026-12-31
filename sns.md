@@ -20,5 +20,5 @@
 | 날짜 | 종류 | 이야기 | 주소 |
 |---|---|---|---|
 | 2026-12-31 | 계산기 | 10배 레버리지 청산 하락폭 약 9.5% | /liquidation-price-calculator/ |
-| 2026-12-31 | 글 | 김프 5%가 사라지면 5% 올라도 본전 | /kimchi-premium-meaning-calculation/ |
-| 2026-12-31 | 앱 | 1% 뽑기 100번이면 약 63% | /gatchatest/ |
+| 2027-01-02 | 글 | 김프 5%가 사라지면 5% 올라도 본전 | /kimchi-premium-meaning-calculation/ |
+| 2027-01-01 | 앱 | 1% 뽑기 100번이면 약 63% | /gatchatest/ |
